@@ -1,3 +1,4 @@
+//nolint:testpackage // resets and inspects the unexported package-level default probe
 package probez
 
 import (
