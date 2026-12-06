@@ -30,7 +30,6 @@ linters:
     - exhaustruct_v5 # Too noisy for stdlib structs like http.Server.
     - noctx # Tests and examples use http.Get/httptest.NewRequest intentionally.
     - tagliatelle # snake_case JSON field names are intentional.
-    - testpackage # Internal tests need access to unexported symbols.
   settings:
     depguard:
       rules:
@@ -56,6 +55,8 @@ linters:
         - name: increment-decrement
         - name: indent-error-flow
         - name: package-comments
+        - name: package-directory-mismatch
+        - name: package-naming
         - name: range
         - name: receiver-naming
           arguments:
@@ -66,6 +67,7 @@ linters:
         - name: unexported-return
         - name: unreachable-code
         - name: unused-parameter
+        - name: unused-receiver
         - name: var-declaration
         - name: var-naming
           arguments:

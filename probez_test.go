@@ -1,3 +1,4 @@
+//nolint:testpackage // reads the unexported probe state (newProbe, stateStarting)
 package probez
 
 import (
