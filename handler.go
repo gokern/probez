@@ -88,7 +88,7 @@ func (p *Probe) handleStatus(w http.ResponseWriter, _ *http.Request) {
 
 	err := json.NewEncoder(w).Encode(resp)
 	if err != nil {
-		p.logger.Error("probez: failed to encode status", "err", err)
+		p.logger.Error("probez: failed to encode status", "error", err)
 	}
 }
 
