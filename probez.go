@@ -180,7 +180,7 @@ func New(port int, opts ...Option) (*Probe, error) {
 	go func() {
 		serveErr := srv.Serve(listener)
 		if serveErr != nil && !errors.Is(serveErr, http.ErrServerClosed) {
-			p.logger.Error("probez: server error", "err", serveErr)
+			p.logger.Error("probez: server error", "error", serveErr)
 		}
 	}()
 
