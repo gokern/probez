@@ -89,6 +89,10 @@ Transitions are forward-only and atomic. Going back — from `ready` to `started
 | `WithReadinessCheck(name, fn)` | none | `func(ctx context.Context) error` called on `/readyz` |
 | `WithLivenessCheck(name, fn)` | none | `func() bool` consulted by `/livez`, and by `/readyz` through it; false means restart me |
 
+The two failures the probe logs at `Error` level (a `/status` response that cannot
+be written, and the server stopping unexpectedly) carry the cause under the `error`
+attribute.
+
 ## Liveness modes
 
 HTTP servers and background workers need different liveness signals. `probez` supports both.

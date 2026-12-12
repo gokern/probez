@@ -24,7 +24,7 @@ func (*failingWriter) WriteHeader(int) {}
 func (*failingWriter) Write([]byte) (int, error) { return 0, errors.New("write failed") }
 
 // TestFieldNames pins the key under which a failure is logged: "error", the
-// name zerolog and most log pipelines use, not "err".
+// name log pipelines conventionally index, not "err".
 func TestFieldNames(t *testing.T) {
 	t.Parallel()
 
